@@ -1,0 +1,280 @@
+1:"$Sreact.fragment"
+3:I[8001,["1","static/chunks/1-789482bab962acfc.js","953","static/chunks/app/blog/%5Bslug%5D/page-f2385bdb41071056.js"],""]
+4:I[3632,[],""]
+5:I[4998,[],""]
+7:I[3089,[],"OutletBoundary"]
+9:I[3089,[],"MetadataBoundary"]
+b:I[3089,[],"ViewportBoundary"]
+d:I[1423,[],""]
+:HL["/_next/static/css/3c490c6f55696c3c.css","style"]
+2:T3539,
+.tm-root{
+  --tm-frame: color-mix(in srgb, var(--muted) 40%, transparent);
+  --tm-frame-strong: color-mix(in srgb, var(--primary) 46%, var(--muted));
+  --tm-soft: color-mix(in srgb, var(--text) 12%, transparent);
+  --tm-dim: color-mix(in srgb, var(--text) 56%, transparent);
+  --tm-hi: color-mix(in srgb, var(--primary) 90%, var(--text));
+  position: relative;
+  font-family: var(--font-body), ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  font-variant-numeric: tabular-nums;
+}
+.tm-root ::selection{ background: color-mix(in srgb, var(--primary) 32%, transparent); }
+
+/* ---- atmosphere: CRT scanlines + faint phosphor glow ---- */
+.tm-crt{
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(58rem 34rem at 50% -8%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 62%),
+    repeating-linear-gradient(0deg,
+      color-mix(in srgb, var(--text) 4%, transparent) 0 1px,
+      transparent 1px 3px);
+  opacity: .6;
+}
+.tm-crt::after{
+  content:''; position:absolute; inset:0;
+  box-shadow: inset 0 0 22rem 2rem color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+/* ---- layout container ---- */
+.tm-shell{ width:100%; max-width:1080px; margin-inline:auto; padding-inline:1.1rem; }
+@media(min-width:768px){ .tm-shell{ padding-inline:1.75rem; } }
+.tm-page{ padding-top:3.2rem; padding-bottom:1rem; }
+@media(min-width:768px){ .tm-page{ padding-top:4.4rem; } }
+
+/* ---- global window frame ---- */
+.tm-win{ border:1px solid var(--tm-frame-strong); background: color-mix(in srgb, var(--surface) 50%, transparent); }
+.tm-titlebar{
+  display:flex; align-items:center; gap:.75rem;
+  padding:.5rem .8rem; border-bottom:1px solid var(--tm-frame);
+  background: color-mix(in srgb, var(--surface) 82%, var(--bg));
+  font-size:.72rem; color:var(--tm-dim);
+}
+.tm-dots{ display:inline-flex; gap:.4rem; flex:none; }
+.tm-dot{ width:.6rem; height:.6rem; border:1px solid var(--tm-frame-strong); }
+.tm-dot.a{ background: color-mix(in srgb, var(--accent) 72%, transparent); }
+.tm-dot.b{ background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.tm-dot.c{ background: color-mix(in srgb, var(--primary) 78%, transparent); }
+.tm-titlebar .path{ color: color-mix(in srgb, var(--text) 74%, transparent); }
+.tm-titlebar .grow{ flex:1; }
+
+/* ---- command bar (header) ---- */
+.tm-bar{
+  position: sticky; top:0; z-index:50;
+  border-bottom:1px solid var(--tm-frame);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(8px);
+}
+.tm-bar-in{ display:flex; align-items:center; justify-content:space-between; height:52px; }
+.tm-logo{ display:inline-flex; align-items:baseline; gap:.5rem; font-size:.92rem; }
+.tm-logo .sh{ color: color-mix(in srgb, var(--primary) 62%, transparent); }
+.tm-logo b{ color:var(--tm-hi); font-weight:700; }
+.tm-logo .caret{ color:var(--tm-dim); }
+.tm-nav{ display:none; align-items:center; gap:1.3rem; }
+@media(min-width:900px){ .tm-nav{ display:flex; } }
+.tm-navlink{ position:relative; font-size:.82rem; color:var(--tm-dim); transition:color .2s; }
+.tm-navlink::before{ content:'~/'; color: color-mix(in srgb, var(--primary) 58%, transparent); }
+.tm-navlink:hover{ color:var(--tm-hi); }
+.tm-navlink::after{
+  content:''; position:absolute; left:0; right:0; bottom:-6px; height:1px;
+  background: repeating-linear-gradient(90deg, var(--primary) 0 4px, transparent 4px 8px);
+  opacity:0; transition:opacity .2s;
+}
+.tm-navlink:hover::after{ opacity:1; }
+
+.tm-run{
+  display:inline-flex; align-items:center; gap:.45rem;
+  border:1px solid var(--tm-frame-strong); padding:.4rem .8rem;
+  font-size:.8rem; font-weight:600; color:var(--tm-hi);
+  transition: background .18s, color .18s;
+}
+.tm-run::before{ content:'>'; color:var(--primary); }
+.tm-run:hover{ background:var(--primary); color:var(--bg); }
+.tm-run:hover::before{ color:var(--bg); }
+
+/* mobile menu (checkbox hack, no JS) */
+.tm-menu-btn{
+  display:inline-flex; align-items:center; gap:.45rem;
+  border:1px solid var(--tm-frame); padding:.35rem .6rem;
+  font-size:.78rem; color:var(--tm-dim); cursor:pointer;
+}
+@media(min-width:900px){ .tm-menu-wrap{ display:none; } }
+.tm-menu-toggle{ display:none; }
+.tm-menu-panel{
+  display:none; position:absolute; left:0; right:0; top:52px;
+  border-bottom:1px solid var(--tm-frame);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+}
+.tm-menu-toggle:checked ~ .tm-menu-panel{ display:block; }
+.tm-menu-panel a{ display:block; padding:.75rem 0; font-size:.86rem; color:var(--tm-dim); border-bottom:1px dashed var(--tm-soft); }
+.tm-menu-panel a::before{ content:'~/'; color: color-mix(in srgb, var(--primary) 55%, transparent); }
+.tm-menu-panel a:last-child{ border-bottom:none; }
+
+/* ---- prompts / inline text ---- */
+.tm-pfx{ color:var(--primary); font-weight:700; margin-right:.55rem; }
+.tm-pfx-out{ color:var(--tm-dim); margin-right:.55rem; }
+.tm-muted{ color:var(--tm-dim); }
+.tm-hi{ color:var(--tm-hi); }
+.tm-acc{ color: color-mix(in srgb, var(--accent) 84%, var(--text)); }
+.tm-ok{ color: color-mix(in srgb, var(--primary) 88%, var(--text)); }
+
+/* blinking block cursor */
+.tm-caret{
+  display:inline-block; width:.55em; height:1.02em; margin-left:.16em;
+  transform: translateY(.14em); background:var(--primary);
+  animation: tm-blink 1.05s steps(1) infinite;
+}
+@keyframes tm-blink{ 50%{ opacity:0; } }
+
+/* typewriter reveal (clip wipe, stepped) */
+.tm-type{ animation: tm-type .8s steps(24) both; }
+@keyframes tm-type{ from{ clip-path: inset(0 100% 0 0); } to{ clip-path: inset(0 0 0 0); } }
+/* block fade-in */
+.tm-in{ opacity:0; transform: translateY(9px); animation: tm-in .55s ease forwards; }
+@keyframes tm-in{ to{ opacity:1; transform:none; } }
+.tm-d1{ animation-delay:.10s } .tm-d2{ animation-delay:.20s } .tm-d3{ animation-delay:.30s }
+.tm-d4{ animation-delay:.40s } .tm-d5{ animation-delay:.50s } .tm-d6{ animation-delay:.60s }
+.tm-d7{ animation-delay:.70s } .tm-d8{ animation-delay:.80s }
+
+/* ---- headings ---- */
+.tm-title{
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-weight:700; line-height:1.03; letter-spacing:-.02em;
+  font-size: clamp(2rem, 7vw, 3.4rem); color:var(--text);
+}
+.tm-title .em{ color:var(--tm-hi); }
+.tm-note{ color:var(--tm-dim); font-size:.95rem; line-height:1.75; max-width:60ch; }
+
+/* section header:  ## label ─────────── */
+.tm-head{ display:flex; align-items:center; gap:.85rem; margin-bottom:1.35rem; }
+.tm-head .cmd{ font-size:.82rem; color:var(--tm-dim); white-space:nowrap; }
+.tm-head .cmd b{ color:var(--tm-hi); font-weight:600; }
+.tm-fill{ flex:1; height:0; border-top:1px dashed var(--tm-frame); }
+
+/* labelled box (TUI panel) */
+.tm-box{ position:relative; border:1px solid var(--tm-frame); }
+.tm-box > .lbl{
+  position:absolute; top:0; left:.9rem; transform:translateY(-50%);
+  background:var(--bg); padding:0 .5rem; font-size:.68rem; letter-spacing:.13em;
+  text-transform:uppercase; color: color-mix(in srgb, var(--primary) 80%, var(--text));
+}
+
+/* ascii-corner frame (game preview) */
+.tm-ascii{ position:relative; border:1px dashed var(--tm-frame); padding:.85rem; }
+.tm-ascii .cn{ position:absolute; color:var(--tm-frame-strong); background:var(--bg); line-height:1; font-size:1.05rem; padding:0 .05rem; }
+.tm-ascii .tl{ top:-.55em; left:-.1em; } .tm-ascii .tr{ top:-.55em; right:-.1em; }
+.tm-ascii .bl{ bottom:-.55em; left:-.1em; } .tm-ascii .br{ bottom:-.55em; right:-.1em; }
+.tm-ascii .cap{
+  position:absolute; top:-.72em; left:50%; transform:translateX(-50%);
+  background:var(--bg); padding:0 .55rem; font-size:.68rem; letter-spacing:.1em;
+  color: color-mix(in srgb, var(--primary) 78%, var(--text));
+}
+
+/* ---- directory listing / tables ---- */
+.tm-ls{ width:100%; border-collapse:collapse; font-size:.85rem; }
+.tm-ls th{
+  text-align:left; padding:.5rem .6rem; color:var(--tm-dim); font-weight:500;
+  border-bottom:1px solid var(--tm-frame); text-transform:uppercase;
+  letter-spacing:.1em; font-size:.66rem;
+}
+.tm-ls th.r, .tm-ls td.r{ text-align:right; }
+.tm-ls td{ padding:.68rem .6rem; border-bottom:1px dashed var(--tm-soft); vertical-align:baseline; }
+.tm-ls tbody tr{ transition: background .15s; }
+.tm-ls tbody tr:hover{ background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.tm-perm{ color:var(--tm-dim); white-space:nowrap; }
+.tm-size{ color:var(--tm-dim); white-space:nowrap; }
+.tm-fname{ color:var(--text); font-weight:600; }
+.tm-fname::before{ content:'./'; color: color-mix(in srgb, var(--primary) 55%, transparent); font-weight:400; }
+tr:hover .tm-fname{ color:var(--tm-hi); }
+.tm-num{ font-variant-numeric: tabular-nums; }
+.tm-rank1{ color:var(--tm-hi); font-weight:700; }
+.tm-medal::before{ content:'* '; color:var(--primary); }
+
+/* ---- tag  [label] ---- */
+.tm-tag{ display:inline-block; font-size:.7rem; letter-spacing:.05em; color: color-mix(in srgb, var(--primary) 85%, var(--text)); white-space:nowrap; }
+.tm-tag::before{ content:'['; color:var(--tm-dim); }
+.tm-tag::after{ content:']'; color:var(--tm-dim); }
+.tm-tag.acc{ color: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+
+/* ---- buttons ---- */
+.tm-btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  border:1px solid var(--tm-frame-strong); padding:.7rem 1.15rem;
+  font-size:.85rem; font-weight:600; color:var(--tm-hi);
+  transition: background .18s, color .18s;
+}
+.tm-btn::before{ content:'>'; color:var(--primary); }
+.tm-btn:hover{ background:var(--primary); color:var(--bg); }
+.tm-btn:hover::before{ color:var(--bg); }
+.tm-btn.ghost{ color:var(--tm-dim); border-color:var(--tm-frame); }
+.tm-btn.ghost::before{ content:'$'; color: color-mix(in srgb, var(--primary) 70%, transparent); }
+.tm-btn.ghost:hover{ background: color-mix(in srgb, var(--text) 8%, transparent); color:var(--text); }
+.tm-btn.ghost:hover::before{ color:var(--tm-hi); }
+.tm-btn[aria-disabled="true"], .tm-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.tm-btn[aria-disabled="true"]:hover, .tm-btn:disabled:hover{ background:transparent; color:var(--tm-dim); }
+
+.tm-link{ color:var(--tm-hi); }
+.tm-link::before{ content:'> '; color:var(--primary); }
+.tm-link:hover{ text-decoration:underline; text-decoration-style:dashed; text-underline-offset:3px; }
+.tm-back{ display:inline-block; font-size:.82rem; color:var(--tm-dim); margin-bottom:1.1rem; }
+.tm-back::before{ content:'cd '; color:var(--primary); }
+.tm-back:hover{ color:var(--tm-hi); }
+
+/* ---- status line (top) ---- */
+.tm-status{
+  display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; font-size:.8rem; color:var(--tm-dim);
+  border-block:1px solid var(--tm-frame); padding:.7rem 0;
+}
+.tm-status b{ color:var(--tm-hi); font-weight:600; }
+
+/* ---- form fields ---- */
+.tm-label{ display:block; font-size:.74rem; color:var(--tm-dim); margin-bottom:.4rem; }
+.tm-label::before{ content:'> '; color:var(--primary); }
+.tm-field{
+  width:100%; background: color-mix(in srgb, var(--surface) 44%, transparent);
+  border:1px solid var(--tm-frame); padding:.65rem .75rem; color:var(--text);
+  font-family:inherit; font-size:.88rem; transition:border-color .2s, box-shadow .2s;
+}
+.tm-field::placeholder{ color: color-mix(in srgb, var(--muted) 78%, transparent); }
+.tm-field:focus{ outline:none; border-color: color-mix(in srgb, var(--primary) 60%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent); }
+
+/* ---- faq accordion ---- */
+.tm-faq{ border-bottom:1px dashed var(--tm-soft); }
+.tm-faq summary{ display:flex; gap:.8rem; align-items:baseline; padding:.95rem 0; cursor:pointer; list-style:none; font-size:.92rem; color:var(--text); }
+.tm-faq summary::-webkit-details-marker{ display:none; }
+.tm-faq summary::before{ content:'[+]'; color:var(--primary); font-weight:700; flex:none; }
+.tm-faq[open] summary::before{ content:'[-]'; }
+.tm-faq summary .q::before{ content:'? '; color:var(--tm-dim); }
+.tm-faq .ans{ padding:0 0 1.15rem 2.05rem; color:var(--tm-dim); font-size:.88rem; line-height:1.75; }
+.tm-faq .ans::before{ content:'> '; color: color-mix(in srgb, var(--primary) 55%, transparent); }
+
+/* ---- prose (blog + legal) ---- */
+.tm-prose{ max-width:74ch; }
+.tm-prose p{ margin-bottom:1.15rem; color: color-mix(in srgb, var(--text) 82%, transparent); font-size:.95rem; line-height:1.85; }
+.tm-comment{ color: color-mix(in srgb, var(--muted) 86%, transparent); font-size:.86rem; }
+.tm-comment::before{ content:'# '; }
+
+/* ---- footer ---- */
+.tm-foot{ margin-top:5rem; border-top:1px solid var(--tm-frame); }
+.tm-foot-grid{ display:grid; gap:2rem; padding:2.6rem 0 1.5rem; }
+@media(min-width:720px){ .tm-foot-grid{ grid-template-columns:1.5fr 1fr 1fr 1fr; } }
+.tm-foot h4{ font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--tm-dim); margin-bottom:.9rem; }
+.tm-foot h4::before{ content:'./'; color: color-mix(in srgb, var(--primary) 55%, transparent); }
+.tm-foot a{ display:block; font-size:.83rem; color:var(--tm-dim); padding:.22rem 0; }
+.tm-foot a:hover{ color:var(--tm-hi); }
+.tm-foot-bar{ border-top:1px dashed var(--tm-soft); padding:1.1rem 0 2.5rem; display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; justify-content:space-between; font-size:.76rem; color:var(--tm-dim); }
+
+/* ---- scoped placeholder-canvas de-round to match TUI ---- */
+.tm-root .placeholder-canvas{
+  border-radius:0; border-color:var(--tm-frame);
+  background:
+    radial-gradient(38rem 18rem at 50% 120%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 60%, transparent), var(--bg));
+}
+.tm-root .placeholder-canvas .brand-mark{ border-radius:0; }
+0:{"P":null,"b":"leto6ceV0EZu_5oY9cYpM","p":"","c":["","blog","speedrunning-sky-garden-notes-from-the-volt-cove-community",""],"i":false,"f":[[["",{"children":["blog",{"children":[["slug","speedrunning-sky-garden-notes-from-the-volt-cove-community","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/3c490c6f55696c3c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-variant":"minimal","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":":root{--bg:#0b0f0b;--surface:#191f19;--primary:#d85587;--accent:#b08ab2;--text:#f5f5f4;--muted:#779876;--font-display:\"Bungee Inline\";--font-body:\"Rubik\";}"}}],["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Bungee+Inline:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap"}]]}],["$","body",null,{"children":["$","div",null,{"className":"tm-root","children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","div",null,{"className":"tm-crt","aria-hidden":true}],["$","div",null,{"className":"tm-shell pt-4","children":["$","div",null,{"className":"tm-win","children":[["$","div",null,{"className":"tm-titlebar","children":[["$","span",null,{"className":"tm-dots","aria-hidden":true,"children":[["$","span",null,{"className":"tm-dot a"}],["$","span",null,{"className":"tm-dot b"}],["$","span",null,{"className":"tm-dot c"}]]}],["$","span",null,{"className":"path","children":["volt-cove","@portal:~"]}],["$","span",null,{"className":"grow"}],["$","span",null,{"className":"hidden sm:inline","children":"bash — 80×24"}]]}],["$","header",null,{"className":"tm-bar","children":["$","div",null,{"className":"tm-shell tm-bar-in relative","children":[["$","$L3",null,{"href":"/","className":"tm-logo","children":[["$","span",null,{"className":"sh","children":"volt-cove"}],["$","span",null,{"className":"caret","children":":~$"}],["$","b",null,{"children":"whoami"}]]}],["$","nav",null,{"className":"tm-nav","children":[[["$","$L3","/games/",{"href":"/games/","className":"tm-navlink","children":"games"}],["$","$L3","/categories/",{"href":"/categories/","className":"tm-navlink","children":"categories"}],["$","$L3","/blog/",{"href":"/blog/","className":"tm-navlink","children":"blog"}],["$","$L3","/leaderboard/",{"href":"/leaderboard/","className":"tm-navlink","children":"leaderboard"}],["$","$L3","/about/",{"href":"/about/","className":"tm-navlink","children":"about"}]],["$","$L3",null,{"href":"/games/","className":"tm-run","children":"play"}]]}],["$","div",null,{"className":"tm-menu-wrap","children":["$","label",null,{"className":"tm-menu-btn","children":[["$","input",null,{"type":"checkbox","id":"tm-nav-toggle","className":"tm-menu-toggle peer","hidden":true}],["$","span",null,{"className":"peer-checked:hidden","children":"[+] menu"}],["$","span",null,{"className":"hidden peer-checked:inline","children":"[x] close"}],["$","div",null,{"className":"tm-menu-panel","children":["$","nav",null,{"className":"tm-shell py-2","children":[["$","$L3","/games/",{"href":"/games/","children":"games"}],["$","$L3","/categories/",{"href":"/categories/","children":"categories"}],["$","$L3","/blog/",{"href":"/blog/","children":"blog"}],["$","$L3","/leaderboard/",{"href":"/leaderboard/","children":"leaderboard"}],["$","$L3","/about/",{"href":"/about/","children":"about"}],["$","$L3","/contact/",{"href":"/contact/","children":"contact"}]]}]}]]}]}]]}]}],["$","main",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[],["$","section",null,{"className":"shell min-h-[60vh] grid place-items-center py-24 text-center","children":["$","div",null,{"className":"reveal","children":[["$","p",null,{"className":"font-display text-[7rem] sm:text-[10rem] font-bold leading-none text-gradient glow","children":"404"}],["$","h1",null,{"className":"mt-2 font-display text-2xl font-semibold","children":"This screen went dark"}],["$","p",null,{"className":"mt-3 text-[var(--muted)] max-w-sm mx-auto","children":"The page you're after isn't here. Let's get you back to the games."}],["$","$L3",null,{"href":"/","className":"btn btn-primary mt-8","children":["Back to home ",["$","svg",null,{"width":16,"height":16,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":1.7,"strokeLinecap":"round","strokeLinejoin":"round","children":[["$","path",null,{"d":"M5 12h14"}],["$","path",null,{"d":"m13 6 6 6-6 6"}]]}]]}]]}]}]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"tm-foot","children":["$","div",null,{"className":"tm-shell","children":[["$","div",null,{"className":"tm-foot-grid","children":[["$","div",null,{"children":[["$","p",null,{"className":"tm-logo mb-3","children":[["$","span",null,{"className":"sh","children":"Volt Cove"}],["$","span",null,{"className":"caret","children":":~$"}],["$","span",null,{"className":"tm-caret","aria-hidden":true}]]}],["$","p",null,{"className":"tm-muted","style":{"fontSize":".84rem","lineHeight":1.7,"maxWidth":"32ch"},"children":"Every game on Volt Cove loads before you finish your coffee."}],["$","a",null,{"href":"mailto:hello@voltcove.gg","className":"tm-link mt-4 inline-block","style":{"fontSize":".83rem"},"children":"hello@voltcove.gg"}]]}],["$","div",null,{"children":[["$","h4",null,{"children":"explore"}],[["$","$L3","/games/",{"href":"/games/","children":"games"}],["$","$L3","/categories/",{"href":"/categories/","children":"categories"}],["$","$L3","/leaderboard/",{"href":"/leaderboard/","children":"leaderboard"}],["$","$L3","/blog/",{"href":"/blog/","children":"blog"}]]]}],["$","div",null,{"children":[["$","h4",null,{"children":"company"}],[["$","$L3","/about/",{"href":"/about/","children":"about"}],["$","$L3","/contact/",{"href":"/contact/","children":"contact"}],["$","$L3","/faq/",{"href":"/faq/","children":"faq"}]]]}],["$","div",null,{"children":[["$","h4",null,{"children":"legal"}],[["$","$L3","/privacy/",{"href":"/privacy/","children":"privacy"}],["$","$L3","/terms/",{"href":"/terms/","children":"terms"}],["$","$L3","/cookies/",{"href":"/cookies/","children":"cookies"}]]]}]]}],["$","div",null,{"className":"tm-foot-bar","children":[["$","span",null,{"className":"tm-comment","children":["© ",2026," ","Volt Cove Games Ltd."," — all rights reserved"]}],["$","span",null,{"children":[["$","span",null,{"className":"tm-muted","children":"exit code "}],["$","span",null,{"className":"tm-ok","children":"0"}]]}]]}]]}]}]]}]}]]}]}]]}]]}],{"children":["blog",["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","blog","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["slug","speedrunning-sky-garden-notes-from-the-volt-cove-community","d"],["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","blog","children","$0:f:0:1:2:children:2:children:0","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L6",null,["$","$L7",null,{"children":"$L8"}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,["$","$1","wszlRmJ6XxoXS0Je8AeQM",{"children":[["$","$L9",null,{"children":"$La"}],["$","$Lb",null,{"children":"$Lc"}],null]}]]}],false]],"m":"$undefined","G":["$d","$undefined"],"s":false,"S":true}
+6:[["$","header",null,{"className":"tm-shell tm-page","children":[["$","$L3",null,{"href":"/blog/","className":"tm-back","children":"~/blog"}],["$","p",null,{"className":"tm-in","style":{"fontSize":".85rem"},"children":[["$","span",null,{"className":"tm-pfx","children":"$$"}],["$","span",null,{"className":"tm-muted","children":"cat ~/blog/speedrunning-sky-garden-notes-from-the-volt-cove-community.md"}]]}],["$","h1",null,{"className":"tm-title tm-type tm-d1 mt-3","children":[["$","span",null,{"className":"em","children":"Speedrunning Sky Garden: Notes From the Volt Cove Community"}],["$","span",null,{"className":"tm-caret","aria-hidden":true}]]}],"$undefined"]}],["$","article",null,{"className":"tm-shell py-8","children":["$","div",null,{"className":"tm-box p-6 sm:p-9 tm-in tm-d2","children":[["$","span",null,{"className":"lbl","children":["speedrunning-sky-garden-notes-from-the-volt-cove-community",".md"]}],["$","p",null,{"className":"tm-comment","style":{"fontSize":".82rem"},"children":[2," min read · markdown"]}],["$","p",null,{"className":"tm-hi mt-4","style":{"fontSize":"1.05rem","lineHeight":1.7},"children":[["$","span",null,{"className":"tm-pfx-out","children":">"}],"Players have started pushing Sky Garden for time, not just score — here's what they've learned."]}],["$","div",null,{"className":"my-6","style":{"borderTop":"1px dashed color-mix(in srgb, var(--text) 12%, transparent)"}}],["$","div",null,{"className":"tm-prose","children":[["$","p","0",{"children":"It didn't take long after Sky Garden landed on Volt Cove for players to start timing their runs instead of just chasing points. That's usually a good sign — it means the underlying mechanics are consistent enough to be optimized, which isn't true of every game that gets added to the library."}],["$","p","1",{"children":"The early routes are rough, mostly built on trial and error, but a few patterns have already emerged. Efficient players tend to commit to a decision early and stick with it rather than second-guessing mid-run — hesitation costs more time than a wrong turn ever does."}],["$","p","2",{"children":"Volt Cove doesn't run official leaderboards for every title yet, but the community has been keeping its own records in the meantime. If Sky Garden is on your list, it might be worth timing your next attempt — you may already be closer to a personal best than you think."}]]}],["$","p",null,{"className":"tm-comment mt-8","style":{"fontSize":".82rem"},"children":["EOF ",["$","span",null,{"className":"tm-caret","aria-hidden":true}]]}]]}]}],["$","section",null,{"className":"tm-shell py-10","children":[["$","p",null,{"className":"tm-comment mb-5","style":{"fontSize":".84rem"},"children":"related commits"}],["$","div",null,{"className":"grid gap-4 sm:grid-cols-2","children":[["$","$L3","inside-volt-cove-s-retro-corner",{"href":"/blog/inside-volt-cove-s-retro-corner/","className":"tm-box p-5 block hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)] transition-colors","children":[["$","span",null,{"className":"lbl","children":".md"}],["$","h3",null,{"className":"tm-hi","style":{"fontSize":"1rem","fontWeight":600},"children":"Inside Volt Cove's Retro Corner"}],["$","p",null,{"className":"tm-muted mt-2","style":{"fontSize":".85rem","lineHeight":1.7},"children":"A closer look at how the Retro section of Volt Cove came together."}],["$","p",null,{"className":"tm-link mt-4","style":{"fontSize":".82rem"},"children":["cat ","inside-volt-cove-s-retro-corner",".md"]}]]}],["$","$L3","the-design-language-behind-volt-cove",{"href":"/blog/the-design-language-behind-volt-cove/","className":"tm-box p-5 block hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)] transition-colors","children":[["$","span",null,{"className":"lbl","children":".md"}],["$","h3",null,{"className":"tm-hi","style":{"fontSize":"1rem","fontWeight":600},"children":"The Design Language Behind Volt Cove"}],["$","p",null,{"className":"tm-muted mt-2","style":{"fontSize":".85rem","lineHeight":1.7},"children":"A look at how color, motion, and pacing hold every game on Volt Cove together."}],["$","p",null,{"className":"tm-link mt-4","style":{"fontSize":".82rem"},"children":["cat ","the-design-language-behind-volt-cove",".md"]}]]}]]}]]}]]
+c:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","1",{"name":"theme-color","content":"#0b0f0b"}]]
+a:[["$","meta","0",{"charSet":"utf-8"}],["$","title","1",{"children":"Speedrunning Sky Garden: Notes From the Volt Cove Community · Volt Cove"}],["$","meta","2",{"name":"description","content":"Players have started pushing Sky Garden for time, not just score — here's what they've learned."}],["$","meta","3",{"name":"application-name","content":"Volt Cove"}],["$","meta","4",{"property":"og:title","content":"Volt Cove — Every game on Volt Cove loads before you finish your coffee."}],["$","meta","5",{"property":"og:description","content":"Volt Cove is a curated stop for browser gaming across Strategy, Racing, Casual, Arcade, and Retro. The site is fast, the games load instantly, and the whole point is getting you from \"bored\" to \"playing\" in under three seconds."}],["$","meta","6",{"property":"og:site_name","content":"Volt Cove"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Volt Cove"}],["$","meta","10",{"name":"twitter:description","content":"Volt Cove is a curated stop for browser gaming across Strategy, Racing, Casual, Arcade, and Retro. The site is fast, the games load instantly, and the whole point is getting you from \"bored\" to \"playing\" in under three seconds."}]]
+8:null
